@@ -1,0 +1,8 @@
+[package]
+name = "jomarm-offlineimap-postsynchook"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+notify-rust = "4.11.7"
+rodio = "0.21.1"

@@ -1,0 +1,11 @@
+{
+  "pins": {
+    "nixpkgs": {
+      "type": "Channel",
+      "name": "nixpkgs-unstable",
+      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.05pre912831.e8d16d2186d6/nixexprs.tar.xz",
+      "hash": "1yaah0npcmh9lfbw5a4kda65m7l4gb8qb5hpw51yzgmsgxrckqn7"
+    }
+  },
+  "version": 5
+}
