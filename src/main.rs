@@ -6,9 +6,14 @@ use std::io::{BufRead, BufReader, Cursor};
 use std::path::PathBuf;
 
 fn main() {
-    let mut inbox_path =
-        env::home_dir().expect("Needed home directory to find new mail dir, but couldn't get it");
-    inbox_path.extend(["Mail", "INBOX"]);
+    let mut args = env::args_os();
+    let _ = args.next();
+    let inbox_path = args.next().map(PathBuf::from).unwrap_or_else(|| {
+        let mut path = env::home_dir()
+            .expect("No inbox path was provided, and couldn't construct a default without being able to find a home directory");
+        path.extend(["Mail", "INBOX"]);
+        path
+    });
     let mut new_mail_path = inbox_path.clone();
     new_mail_path.extend(["new"]);
     let mut cur_mail_path = inbox_path.clone();
